@@ -129,9 +129,10 @@ jobs:
       - name: SHA-256 of installer
         shell: pwsh
         run: |
-          $h = (Get-FileHash PrismLauncher-Setup.exe -Algorithm SHA256).Hash.ToLower()
+          $setup = if (Test-Path PrismFrost-Setup.exe) { "PrismFrost-Setup.exe" } else { "PrismLauncher-Setup.exe" }
+          if ($setup -ne "PrismFrost-Setup.exe") { Copy-Item $setup PrismFrost-Setup.exe }
+          $h = (Get-FileHash PrismFrost-Setup.exe -Algorithm SHA256).Hash.ToLower()
           "$h  PrismFrost-Setup.exe" | Out-File -Encoding ascii PrismFrost-Setup.exe.sha256
-          Copy-Item PrismLauncher-Setup.exe PrismFrost-Setup.exe
           Compress-Archive -Path install-portable\* -DestinationPath PrismFrost-Windows-Portable.zip
           $p = (Get-FileHash PrismFrost-Windows-Portable.zip -Algorithm SHA256).Hash.ToLower()
           "$p  PrismFrost-Windows-Portable.zip" | Out-File -Encoding ascii PrismFrost-Windows-Portable.zip.sha256
