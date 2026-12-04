@@ -1,0 +1,31 @@
+{
+    "colors": {
+        "Window": "#0f1220",
+        "WindowText": "#e6e8ef",
+        "Base": "#141a2e",
+        "AlternateBase": "#182038",
+        "ToolTipBase": "#23273a",
+        "ToolTipText": "#e6e8ef",
+        "Text": "#e6e8ef",
+        "Button": "#1b2340",
+        "ButtonText": "#e6e8ef",
+        "BrightText": "#ff6b81",
+        "Link": "#8ab4ff",
+        "Highlight": "#7aa2ff",
+        "HighlightedText": "#ffffff",
+        "fadeAmount": 0.5,
+        "fadeColor": "#0f1220"
+    },
+    "logColors": {
+        "Launcher": "#8ab4ff",
+        "Message": "#e6e8ef",
+        "Debug": "#7ee2a8",
+        "Warning": "#f5d76e",
+        "Error": "#ff6b81",
+        "Fatal": "#14161c",
+        "FatalHighlight": "#ff6b81"
+    },
+    "name": "Frost Glass",
+    "widgets": "Fusion",
+    "qssFilePath": "themeStyle.css"
+}

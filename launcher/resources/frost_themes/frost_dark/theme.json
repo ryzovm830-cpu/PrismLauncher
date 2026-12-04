@@ -1,0 +1,31 @@
+{
+    "colors": {
+        "Window": "#14161c",
+        "WindowText": "#e6e8ef",
+        "Base": "#1a1d25",
+        "AlternateBase": "#1f232c",
+        "ToolTipBase": "#23273a",
+        "ToolTipText": "#e6e8ef",
+        "Text": "#e6e8ef",
+        "Button": "#222632",
+        "ButtonText": "#e6e8ef",
+        "BrightText": "#ff6b81",
+        "Link": "#8ab4ff",
+        "Highlight": "#5b7cfa",
+        "HighlightedText": "#ffffff",
+        "fadeAmount": 0.5,
+        "fadeColor": "#14161c"
+    },
+    "logColors": {
+        "Launcher": "#8ab4ff",
+        "Message": "#e6e8ef",
+        "Debug": "#7ee2a8",
+        "Warning": "#f5d76e",
+        "Error": "#ff6b81",
+        "Fatal": "#14161c",
+        "FatalHighlight": "#ff6b81"
+    },
+    "name": "Frost Dark",
+    "widgets": "Fusion",
+    "qssFilePath": "themeStyle.css"
+}

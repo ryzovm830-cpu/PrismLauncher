@@ -1,0 +1,31 @@
+{
+    "colors": {
+        "Window": "#f3f5fa",
+        "WindowText": "#1c2030",
+        "Base": "#ffffff",
+        "AlternateBase": "#f6f8fc",
+        "ToolTipBase": "#ffffff",
+        "ToolTipText": "#1c2030",
+        "Text": "#1c2030",
+        "Button": "#eef1f8",
+        "ButtonText": "#1c2030",
+        "BrightText": "#d6334f",
+        "Link": "#3a63e0",
+        "Highlight": "#4a6cf0",
+        "HighlightedText": "#ffffff",
+        "fadeAmount": 0.5,
+        "fadeColor": "#f3f5fa"
+    },
+    "logColors": {
+        "Launcher": "#3a63e0",
+        "Message": "#1c2030",
+        "Debug": "#1f8a52",
+        "Warning": "#a06a00",
+        "Error": "#d6334f",
+        "Fatal": "#ffffff",
+        "FatalHighlight": "#d6334f"
+    },
+    "name": "Frost Light",
+    "widgets": "Fusion",
+    "qssFilePath": "themeStyle.css"
+}

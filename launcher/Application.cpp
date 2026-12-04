@@ -1280,12 +1280,15 @@ bool Application::createSetupWizard()
             settings()->set("IconTheme", defaultIconTheme);
         }
         if (!validWidgets) {
+            // Prism Frost: default to the bundled Frost themes
+            QString style = darkMode ? QStringLiteral("frost_dark") : QStringLiteral("frost_light");
+            if (!m_themeManager->isValidApplicationTheme(style)) {
 #if defined(Q_OS_LINUX)
-            const QString style = "system";
+                style = "system";
 #else
-            const QString style = darkMode ? QStringLiteral("dark") : QStringLiteral("bright");
-
+                style = darkMode ? QStringLiteral("dark") : QStringLiteral("bright");
 #endif
+            }
 
             settings()->set("ApplicationTheme", style);
         }

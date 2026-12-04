@@ -21,6 +21,7 @@
 #include <QApplication>
 #include <QDir>
 #include <QDirListing>
+#include <QFile>
 #include <QIcon>
 #include <QImageReader>
 #include <QStyle>
@@ -139,6 +140,40 @@ void ThemeManager::initializeIcons()
     themeDebugLog() << "<> Icon themes initialized.";
 }
 
+namespace {
+// Prism Frost: copy the bundled Frost themes into the user's themes folder so they show up in the theme picker.
+// They are rewritten on every start so updates of the launcher also update the themes.
+void seedFrostThemes(const QDir& themesFolder)
+{
+    const QStringList themes = { "frost_dark", "frost_light", "frost_glass" };
+    const QStringList files = { "theme.json", "themeStyle.css" };
+    for (const auto& theme : themes) {
+        if (!themesFolder.mkpath(theme)) {
+            continue;
+        }
+        for (const auto& file : files) {
+            const QString target = themesFolder.absoluteFilePath(theme + "/" + file);
+            QFile source(":/frost_themes/" + theme + "/" + file);
+            if (!source.open(QIODevice::ReadOnly)) {
+                continue;
+            }
+            const QByteArray data = source.readAll();
+            QFile out(target);
+            if (out.exists() && out.open(QIODevice::ReadOnly)) {
+                const bool same = out.readAll() == data;
+                out.close();
+                if (same) {
+                    continue;
+                }
+            }
+            if (out.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+                out.write(data);
+            }
+        }
+    }
+}
+}  // namespace
+
 void ThemeManager::initializeWidgets()
 {
     themeDebugLog() << "<> Initializing Widget Themes";
@@ -165,6 +200,7 @@ void ThemeManager::initializeWidgets()
         themeWarningLog() << "Couldn't create theme folder";
     }
     themeDebugLog() << "Theme Folder Path:" << m_applicationThemeFolder.absolutePath();
+    seedFrostThemes(m_applicationThemeFolder);
 
     for (const auto& directoryEntry :
          QDirListing(m_applicationThemeFolder.path(), QDirListing::IteratorFlag::DirsOnly | QDirListing::IteratorFlag::ResolveSymlinks)) {

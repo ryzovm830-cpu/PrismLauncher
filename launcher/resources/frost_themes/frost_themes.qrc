@@ -1,0 +1,11 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/frost_themes">
+        <file>frost_dark/theme.json</file>
+        <file>frost_dark/themeStyle.css</file>
+        <file>frost_light/theme.json</file>
+        <file>frost_light/themeStyle.css</file>
+        <file>frost_glass/theme.json</file>
+        <file>frost_glass/themeStyle.css</file>
+    </qresource>
+</RCC>

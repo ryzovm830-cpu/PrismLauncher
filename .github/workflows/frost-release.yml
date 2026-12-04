@@ -1,0 +1,39 @@
+name: Prism Frost Release
+
+on:
+  push:
+    tags:
+      - "frost-*"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build:
+    uses: ./.github/workflows/frost-build.yml
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+    with:
+      build-type: Release
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/frost-')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download build
+        uses: actions/download-artifact@v8
+        with:
+          name: PrismFrost-Windows-x64
+          path: dist
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh release create "$TAG" dist/* --repo "$REPO" --title "Prism Frost $TAG" --notes "Windows x64 build. Check the .sha256 files before installing."
