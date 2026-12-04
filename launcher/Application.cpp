@@ -653,6 +653,7 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
         // Theming
         m_settings->registerSetting("IconTheme", QString());
         m_settings->registerSetting("ApplicationTheme", QString());
+        m_settings->registerSetting("FrostBundledPackImported", false);
         m_settings->registerSetting("BackgroundCat", QString("kitteh"));
 
         // Remembered state
@@ -1434,6 +1435,22 @@ void Application::performMainStartupAction()
         auto instDir = m_settings->get("InstanceDir").toString();
         const QString tempRoot = FS::PathCombine(instDir, ".tmp");
         FS::deletePath(tempRoot);
+    }
+
+    // Prism Frost: on the first start with no instances, import the bundled modpack(s)
+    if (m_urlsToImport.isEmpty() && m_instances && m_instances->count() == 0 && !m_settings->get("FrostBundledPackImported").toBool()) {
+        const QStringList packDirs = { FS::PathCombine(applicationDirPath(), "modpacks"), FS::PathCombine(m_rootPath, "modpacks") };
+        for (const auto& dirPath : packDirs) {
+            QDir packDir(dirPath);
+            const auto packs = packDir.entryInfoList({ "*.mrpack" }, QDir::Files);
+            if (!packs.isEmpty()) {
+                for (const auto& pack : packs) {
+                    m_urlsToImport.append(QUrl::fromLocalFile(pack.absoluteFilePath()));
+                }
+                break;
+            }
+        }
+        m_settings->set("FrostBundledPackImported", true);
     }
 
     if (!m_urlsToImport.isEmpty()) {

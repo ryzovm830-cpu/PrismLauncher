@@ -140,11 +140,19 @@ void ThemeManager::initializeIcons()
     themeDebugLog() << "<> Icon themes initialized.";
 }
 
+// Prism Frost: the theme resources live in a static library, so they must be registered explicitly
+// before the themes are seeded (this runs before main() initializes the other resources).
+static void initFrostThemeResources()
+{
+    Q_INIT_RESOURCE(frost_themes);
+}
+
 namespace {
 // Prism Frost: copy the bundled Frost themes into the user's themes folder so they show up in the theme picker.
 // They are rewritten on every start so updates of the launcher also update the themes.
 void seedFrostThemes(const QDir& themesFolder)
 {
+    initFrostThemeResources();
     const QStringList themes = { "frost_dark", "frost_light", "frost_glass" };
     const QStringList files = { "theme.json", "themeStyle.css" };
     for (const auto& theme : themes) {

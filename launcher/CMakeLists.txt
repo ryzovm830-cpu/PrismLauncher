@@ -1335,6 +1335,9 @@ if(DEFINED Launcher_APP_BINARY_DEFS)
     target_compile_definitions(Launcher_logic PRIVATE ${Launcher_APP_BINARY_DEFS})
 endif()
 
+# Prism Frost: bundled modpack, imported on first start
+install(DIRECTORY "${CMAKE_SOURCE_DIR}/frost/modpacks" DESTINATION ${BINARY_DEST_DIR} COMPONENT Runtime)
+
 install(TARGETS ${Launcher_Name}
     RUNTIME_DEPENDENCY_SET LAUNCHER_DEPENDENCY_SET
     BUNDLE DESTINATION "." COMPONENT Runtime
